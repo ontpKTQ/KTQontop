@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTQ</title>
+  <style>
+    :root { --gold:#ffcc00; --grad1:#ff6a00; --grad2:#ff3b00; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Helvetica Neue", Ubuntu, sans-serif;
+      background:#000;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+    .wrap{width:100%; max-width:560px; padding:24px}
+    .logo{
+      font-size:76px; font-weight:800; letter-spacing:18px;
+      color:var(--gold);
+      text-shadow:0 0 22px var(--gold), 0 0 50px #ff8600;
+      margin:30px 0 40px;
+      user-select:none; -webkit-user-select:none;
+    }
+    .btn{
+      width:100%;
+      border:0; outline:0;
+      padding:18px 26px; margin:14px 0;
+      border-radius:16px;
+      font-size:24px; font-weight:800; color:#fff;
+      background-image:linear-gradient(135deg, var(--grad1), var(--grad2));
+      box-shadow:0 10px 24px rgba(255,90,0,.25);
+      cursor:pointer;
+      transition:transform .15s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select:none; -webkit-user-select:none;
+    }
+    .btn:active{ transform:scale(.98) }
+    .note{opacity:.65; font-size:14px; margin-top:22px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">K&nbsp;T&nbsp;Q</div>
+
+    <!-- الأزرار ليست <a> لذلك لا يمكن نسخ الرابط -->
+    <button class="btn" onclick="install('delta')">تثبيت Delta</button>
+    <button class="btn" onclick="install('krnl')">تثبيت Kernel</button>
+
+    <div class="note">اضغط على الزر وسيبدأ التثبيت مباشرة.</div>
+  </div>
+
+  <script>
+    function install(kind){
+      // روابط التثبيت
+      var url = (kind === 'delta')
+        ? 'itms-services://?action=download-manifest&url=https%3A%2F%2Fdeltaios-executor.com%2FInstall21.plist'
+        : 'itms-services://?action=download-manifest&url=https://krnl-ios.com/Install2.plist';
+
+      // توجيه فوري بدون عرض الرابط على الصفحة
+      window.location.href = url;
+    }
+
+    // منع ضغطه مطوّلة من إظهار أي قائمة نسخ
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); }, false);
+    document.addEventListener('copy', function(e){ e.preventDefault(); }, false);
+  </script>
+</body>
+</html>
